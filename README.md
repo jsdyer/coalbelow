@@ -33,4 +33,4 @@ Public GitHub repositories can have scheduled workflows disabled after 60 days o
 This is an interim mitigation, not a scheduling guarantee: GitHub does not document active-workflow renewal as a permanent exemption, and scheduled runs can be delayed or dropped. A scheduler on our own Linux server is the planned independent trigger. The guard does not collect data, create dummy commits, or change source/check timestamps; successful collection and published data freshness still need monitoring.
 <!-- /schedule-reliability -->
 
-Run `python3 scripts/openings.py` with GDAL installed to update the locality summaries from DP ME 10. The offline build renders a searchable page for each county.
+Run `python3 scripts/openings.py` with GDAL installed to update the locality summaries from DP ME 10. The offline build renders a searchable page for each county. Search multiple terms such as `Springhill shaft coal` across the locality, county, opening-type and commodity columns. Counts for different columns are separate totals for the locality.

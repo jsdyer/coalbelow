@@ -6,7 +6,7 @@ import os
 import shutil
 import tempfile
 import threading
-from playwright.sync_api import sync_playwright
+from playwright.sync_api import sync_playwright, expect
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -60,6 +60,15 @@ def main():
                 page.set_viewport_size({"width": 390, "height": 844})
                 assert page.evaluate("document.documentElement.scrollWidth <= window.innerWidth")
                 page.screenshot(path=str(screenshots / "mobile.png"), full_page=True)
+                page.get_by_role('link',name='Browse abandoned mine opening records by county and locality').click()
+                page.locator('#search').fill('springhill  shaft COAL')
+                expect(page.locator('tbody tr:visible').first).to_contain_text("Springhill")
+                assert page.locator('tbody tr:visible').count() < page.locator('tbody tr').count()
+                page.locator('#search').fill('no-such-record-34774')
+                expect(page.locator('#status')).to_contain_text('No matching localities')
+                page.get_by_role('link',name='Cumberland',exact=True).click()
+                expect(page.get_by_role('heading',level=1)).to_contain_text('Cumberland County')
+                assert page.evaluate('document.documentElement.scrollWidth <= window.innerWidth')
                 assert not errors, errors
                 browser.close()
             print("Browser checks passed: project subpath, data interaction and mobile layout")

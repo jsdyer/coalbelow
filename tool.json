@@ -1,7 +1,7 @@
 {
   "id": "coalbelow",
   "title": "Coal Below",
-  "description": "Explore Nova Scotia coal seams and underground workings against modern streets, then inspect the original provincial records.",
+  "description": "Explore Nova Scotia coal seams and underground workings, and search the province’s abandoned mine openings by county, locality, type or commodity.",
   "category": "places",
   "tags": [
     "Nova Scotia",
@@ -17,7 +17,7 @@
   "access": "browser",
   "data_info": {
     "mode": "snapshot",
-    "detail": "Nova Scotia Geological Survey coal seam and mine workings layers appear over an OpenStreetMap basemap.",
+    "detail": "Nova Scotia Geological Survey records supply mapped coal seams, mine workings and a separate provincial inventory of abandoned mine openings.",
     "cadence": "Monthly",
     "probes": [
       {
@@ -39,7 +39,24 @@
         "path": [
           "edition"
         ]
+      },
+      {
+        "label": "Mine openings checked",
+        "url": "https://coolcode.ca/coalbelow/data/openings-status.json",
+        "path": [
+          "checked_at"
+        ],
+        "count_at": {
+          "path": [
+            "count"
+          ],
+          "unit": "recorded openings"
+        }
       }
     ]
+  },
+  "result_directory": {
+    "path": "openings/",
+    "title": "Nova Scotia mine openings by county"
   }
 }
