@@ -6,6 +6,7 @@ Explore Nova Scotia Geological Survey records of coal seams and underground mini
 
 <!-- coolcode:guide -->
 Start with modern streets and landmarks beneath the Springhill coalfield. Toggle the seam lines and shaded workings separately, then select a workings outline to read its mapped area and mine-plan note. The three Sydney Mines, Florence and Point Aconi workings areas share a seam layer and appear together in the area selector.
+Open the provincial mine openings directory to compare shaft, pit and slope counts by county or locality. One mine can have multiple openings. An area with no recorded openings still has unknown hazards.
 <!-- /coolcode:guide -->
 
 For the fossils documented in the Joggins Formation, see [Fossil Neighbours](https://coolcode.ca/fossilneighbours/?formation=Joggins).
@@ -31,3 +32,5 @@ Public GitHub repositories can have scheduled workflows disabled after 60 days o
 
 This is an interim mitigation, not a scheduling guarantee: GitHub does not document active-workflow renewal as a permanent exemption, and scheduled runs can be delayed or dropped. A scheduler on our own Linux server is the planned independent trigger. The guard does not collect data, create dummy commits, or change source/check timestamps; successful collection and published data freshness still need monitoring.
 <!-- /schedule-reliability -->
+
+Run `python3 scripts/openings.py` with GDAL installed to update the locality summaries from DP ME 10. The offline build renders a searchable page for each county.

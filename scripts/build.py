@@ -64,6 +64,9 @@ def build(root=ROOT):
         if re.search(r"\{\{[A-Z_]+\}\}", page):
             raise ValueError("Unresolved template placeholder in web/index.html")
         index.write_text(page, encoding="utf-8")
+        if (stage / 'data/openings.json').exists():
+            from openings import render
+            render(stage)
         (stage / ".nojekyll").touch()
         if output.exists():
             shutil.rmtree(output)

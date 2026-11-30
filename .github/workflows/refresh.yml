@@ -4,6 +4,7 @@ on:
     branches: [main]
     paths:
       - 'scripts/refresh.py'
+      - 'scripts/openings.py'
       - '.github/workflows/refresh.yml'
   schedule:
     - cron: '41 9 6 * *'
@@ -29,6 +30,8 @@ jobs:
       - name: Install GDAL utilities
         run: sudo apt-get update -qq && sudo apt-get install -y gdal-bin
       - run: python3 scripts/refresh.py
+      - name: Refresh provincial mine opening records
+        run: python3 scripts/openings.py
       - run: python3 -m unittest discover -s tests -v
       - run: python3 scripts/build.py
       - id: persist
