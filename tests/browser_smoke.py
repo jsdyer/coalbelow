@@ -92,7 +92,20 @@ def main():
                 page.set_viewport_size({"width": 390, "height": 844})
                 assert page.evaluate("document.documentElement.scrollWidth <= window.innerWidth")
                 page.screenshot(path=str(screenshots / "mobile.png"), full_page=True)
+                # A prefilled query must take effect when the deferred script starts.
+                page.add_init_script('''{
+                    const observer = new MutationObserver(() => {
+                        const box = document.querySelector('input#search');
+                        if (box) {
+                            observer.disconnect();
+                            box.value = 'springhill shaft coal';
+                        }
+                    });
+                    observer.observe(document, {childList:true, subtree:true});
+                }''')
                 page.get_by_role('link',name='Browse abandoned mine opening records by county and locality').click()
+                expect(q('#status')).to_contain_text('matching localit')
+                expect(q('tbody tr:visible').first).to_contain_text('Springhill')
                 page.locator('#search').fill('springhill  shaft COAL')
                 expect(page.locator('tbody tr:visible').first).to_contain_text("Springhill")
                 assert page.locator('tbody tr:visible').count() < page.locator('tbody tr').count()

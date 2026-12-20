@@ -4,7 +4,7 @@ const rows = Array.from(document.querySelectorAll('tbody tr'), row => ({
   row,
   text: normalize(Array.from(row.cells, cell => cell.textContent).join(' ')),
 }));
-search.addEventListener('input', () => {
+function filterLocalities() {
   const terms = normalize(search.value).split(/\s+/).filter(Boolean);
   let count = 0;
   for (const {row, text} of rows) {
@@ -12,4 +12,10 @@ search.addEventListener('input', () => {
     if (!row.hidden) count++;
   }
   document.querySelector('#status').textContent = count ? count + (count === 1 ? ' matching locality' : ' matching localities') : 'No matching localities. Try a county, opening type or commodity.';
+}
+search.addEventListener('input', filterLocalities);
+// A visitor can type before the deferred script runs, especially on mobile.
+if (search.value) filterLocalities();
+window.addEventListener('pageshow', event => {
+  if (event.persisted || search.value) filterLocalities();
 });
