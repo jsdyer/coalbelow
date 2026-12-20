@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 240">
+  <defs>
+    <pattern id="stone" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(32)">
+      <path d="M0 0V7" stroke="#613e2c" stroke-width="2" opacity=".36"/>
+    </pattern>
+    <pattern id="gravel" width="24" height="14" patternUnits="userSpaceOnUse">
+      <path d="M4 4h3m9 5h4m-12 3h1" stroke="#643925" stroke-width="1.8" opacity=".48"/>
+    </pattern>
+    <g id="fir" fill="#203c37">
+      <path d="M0 0l-9 17h4l-10 14h6l-10 16h38L8 31h7L5 17h4Z"/>
+      <path d="M0 41v10" stroke="#203c37" stroke-width="5"/>
+    </g>
+    <g id="rail" fill="none" stroke="#182e2b" stroke-width="3.2">
+      <path d="M0 0v24m30-24v24M0 0l30 24M30 0L0 24M0 24h30"/>
+    </g>
+  </defs>
+  <circle cx="354" cy="108" r="91" fill="#edac49"/>
+  <path d="M3 126Q56 91 111 108T234 98T361 106T510 87T611 77V159H3Z" fill="#b9c1a9"/>
+  <path d="M11 141q89-10 146-28t140 9t154-15t149 0v63H10Z" fill="#799381"/>
+  <path d="M0 142q51 6 116-3t130-3t182-3t172-21v39H0Z" fill="#38594b"/>
+  <path d="M87 67h126m-68-9h82m171 8h119m-43-11h72M245 39h39" fill="none" stroke="#f7efdc" stroke-width="3"/>
+  <path d="M199 39q8-3 13 3q6-7 13-6m-46 15q5-2 10 2q3-5 10-4m256-26q6-3 11 2q5-5 11-4" fill="none" stroke="#263b33" stroke-width="2"/>
+  <use href="#fir" transform="translate(98 112) scale(.64)"/><use href="#fir" transform="translate(122 97) scale(1.01)"/>
+  <use href="#fir" transform="translate(149 115) scale(.64)"/><use href="#fir" transform="translate(174 108) scale(.8)"/>
+  <use href="#fir" transform="translate(495 103) scale(.8)"/><use href="#fir" transform="translate(526 78) scale(1.43)"/>
+  <use href="#fir" transform="translate(554 96) scale(1.12)"/><use href="#fir" transform="translate(593 64) scale(1.8)"/>
+  <g fill="#20362f" stroke="#1c322f" stroke-linejoin="round">
+    <path d="M214 139l2-56h8l2 56zm-1-56v-4h13v4z"/>
+    <path d="M200 124l32-18 35 18v18h-67Z"/>
+    <path d="M200 124l32-18 35 18" fill="none" stroke-width="6"/>
+    <path d="M247 124l57-37 2 16-48 30zM392 93l65 20-2 7-63-19z"/>
+    <path d="M417 111l27-17 24 17v30h-51Z" fill="#af5938" stroke-width="4"/>
+    <path d="M464 111h19l-16-17h-23l21 17v30h18v-30Z"/>
+    <path d="M309 50L244 141M330 50l-57 91M338 53v88m19-88v88" stroke-width="7"/>
+    <path d="M288 82h49l-66 24h63l-76 23h79M310 55l28 27-34-5M309 44v-9a12 12 0 0 1 24 0v9M299 46h67v8h-67z" fill="none" stroke-width="3"/>
+    <circle cx="321" cy="35" r="10" fill="#de903e" stroke-width="4"/>
+    <path d="M321 25v20m-10-10h20m-16-7l13 14m-14 0l14-14m-14 0L224 91m107-56v62" stroke-width="2" fill="none"/>
+    <use href="#rail" transform="translate(339 48) scale(.6 1)"/>
+    <use href="#rail" transform="translate(339 72) scale(.6 1)"/>
+    <use href="#rail" transform="translate(339 96) scale(.6 1)"/>
+    <use href="#rail" transform="translate(339 120) scale(.6 1)"/>
+    <path d="M316 141v-19l28-14 28 14v19Z"/>
+    <path d="M363 131V86h35v55h-35Z"/>
+    <path d="M356 86l23-14 24 14z"/>
+  </g>
+  <path d="M211 126v8m10-8v8m10-8v8m96-10v8m10-8v8m10-8v8m26-39v8m11-8v8m45 12v7m11-7v7m11-7v7" stroke="#f6cca3" stroke-width="6"/>
+  <path d="M0 141H600V240H0Z" fill="#c36f42"/>
+  <path d="M0 141H600V240H0Z" fill="url(#gravel)"/>
+  <path d="M0 141C138 154 259 240 412 189S536 156 600 152V240H0Z" fill="#e5b96f"/>
+  <path d="M0 141C138 154 259 240 412 189S536 156 600 152V240H0Z" fill="url(#stone)"/>
+  <path d="M0 150C138 163 259 249 412 198S536 165 600 161" fill="none" stroke="#182f2a" stroke-width="11"/>
+  <path d="M0 178C135 191 242 262 399 229S539 180 600 178V240H0Z" fill="#557567"/>
+  <path d="M0 197C135 210 249 272 407 239S541 195 600 192V240H0Z" fill="#213c36"/>
+  <path d="M0 141H600" stroke="#142c29" stroke-width="6"/>
+</svg>

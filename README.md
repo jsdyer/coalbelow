@@ -11,6 +11,12 @@ Open the provincial mine openings directory to compare shaft, pit and slope coun
 
 For the fossils documented in the Joggins Formation, see [Fossil Neighbours](https://coolcode.ca/fossilneighbours/?formation=Joggins).
 
+## Inspecting the map
+
+Each layer shows how many records the selected area contains. Switch a layer on or off to compare it at the current zoom. **Fit area** returns to the extent of the visible layers. If the map has no visible records, **Show both layers** restores the full area.
+
+Filter the feature list by name, area, county (where recorded) or provincial ID. For example, try `McCarthy` in Springhill, press Enter to centre the first match and step through the individual segments with **Next** and **Previous**. The search narrows the list only. Selecting a feature outside the matches on the map clears the filter. Search text stays in the browser. The header illustration is decorative.
+
 ## Data and interpretation
 
 The province distributes the two layers together as [Digital Product ME 120, Nova Scotia Coal Seams and Underground Mine Workings](https://novascotia.ca/natr/meb/download/dp120.asp). The initial October 2026 edition includes 257 coal seam segments and 109 underground workings outlines. The retrieval date records the last successful source download. The edition date is the province’s date for the dataset. These dates can differ.
